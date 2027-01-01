@@ -87,8 +87,12 @@ class Gudang:
                 raise DataTidakValidError("Nama produk tidak boleh kosong.")
             produk.nama = str(data_baru["nama"]).strip()
         if "kategori" in data_baru and data_baru["kategori"] is not None:
+            if not str(data_baru["kategori"]).strip():
+                raise DataTidakValidError("Kategori produk tidak boleh kosong.")
             produk.kategori = str(data_baru["kategori"]).strip()
         if "supplier" in data_baru and data_baru["supplier"] is not None:
+            if not str(data_baru["supplier"]).strip():
+                raise DataTidakValidError("Supplier produk tidak boleh kosong.")
             produk.supplier = str(data_baru["supplier"]).strip()
         if "harga" in data_baru and data_baru["harga"] is not None:
             produk.harga = data_baru["harga"]
